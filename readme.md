@@ -379,6 +379,7 @@ systemctl --user enable --now podman-restart.service
 * [Sablier](https://github.com/scottsweb/hamlet/tree/main/services/sablier)
 * [Samba](https://github.com/scottsweb/hamlet/tree/main/services/samba)
 * [Shiori](https://github.com/scottsweb/hamlet/tree/main/services/shiori)
+* [Vaultwarden](https://github.com/scottsweb/hamlet/tree/main/services/vaultwarden)
 * [Watchtower](https://github.com/scottsweb/hamlet/tree/main/services/watchtower)
 * [Web](https://github.com/scottsweb/hamlet/tree/main/services/web)
 * [WireGuard (wg-easy)](https://github.com/scottsweb/hamlet/tree/main/services/wg-easy)

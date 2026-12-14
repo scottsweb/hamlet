@@ -1,0 +1,39 @@
+[Unit]
+Description=Vaultwarden
+Requires=podman.socket
+After=podman.socket
+StartLimitIntervalSec=1m
+StartLimitBurst=4
+
+[Service]
+ExecStartPre=-/usr/bin/mkdir -p %h/.config/containers/%p %h/.config/containers/%p/data
+ExecStartPre=-/usr/bin/touch %h/.config/containers/%p/.env
+Restart=on-failure
+TimeoutStartSec=900
+RestartSec=10
+
+[Container]
+Image=docker.io/vaultwarden/server:latest
+AutoUpdate=registry
+
+ContainerName=%p
+HostName=%p
+
+Volume=%h/.config/containers/%p/data/:/data:Z
+
+Network=proxy
+
+EnvironmentFile=%h/.config/containers/%p/.env
+
+Label=caddy="http://vault.example.lan, vault.example.com"
+Label=caddy.reverse_proxy="{{upstreams 80}}"
+Label=caddy.0_header=-X-Frame-Options
+Label=caddy.1_header=-Content-Security-Policy
+Label=caddy.log
+
+PodmanArgs=--memory 512m
+SecurityLabelDisable=true
+ReadOnly=yes
+
+[Install]
+WantedBy=default.target
